@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jimmy's AI Field Guide</title>
+  <style>
+    body { margin:0; padding:0; background:#f3f0e8; color:#172033; font-family:Arial,Helvetica,sans-serif; line-height:1.58; }
+    .page { max-width:1120px; margin:0 auto; background:#fff; box-shadow:0 10px 34px rgba(15,23,42,.14); }
+    .masthead { background:#17324d; color:#fff; padding:34px 44px 28px; border-bottom:5px solid #18a999; }
+    .eyebrow { margin:0 0 8px; color:#9fb7d8; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0; }
+    .masthead h1 { margin:0; font-size:36px; line-height:1.12; font-weight:800; }
+    .masthead p { margin:12px 0 0; color:#dbe6f7; font-size:15px; max-width:720px; }
+    .topline { margin-top:18px; color:#dbe6f7; font-size:13px; font-weight:700; }
+    .nav { padding:14px 44px; border-bottom:1px solid #dfe7f2; background:#f8fafc; font-size:13px; font-weight:800; }
+    .nav a { margin-right:18px; color:#234e76; text-decoration:none; }
+    .content { padding:42px 56px 52px; }
+    .brief-intro { margin:0 0 24px; padding:18px 20px; background:#f7f9fc; border-left:4px solid #2f6fed; border-radius:6px; }
+    h2 { margin:0 0 16px; color:#101b2d; font-size:22px; line-height:1.25; }
+    .takeaways,.watchlist,.signal-board,.weekly-deep-dive,.social-kit { margin:0 0 30px; padding:22px 24px; background:#f5f8fc; border:1px solid #dfe7f2; border-radius:8px; }
+    .jimmy-take { margin:0 0 30px; padding:22px 24px; background:#fff8e8; border:1px solid #f1d79a; border-left:5px solid #c98a12; border-radius:8px; }
+    .jimmy-take p { margin:0; color:#2f3b4f; font-size:15.5px; }
+    .weekly-pick { margin:0 0 30px; padding:24px; background:#eef7f6; border:1px solid #b7ded8; border-left:5px solid #0f766e; border-radius:8px; }
+    .pick-label { margin:0 0 8px; color:#0f766e; font-size:12px; font-weight:900; text-transform:uppercase; letter-spacing:0; }
+    .weekly-pick p { color:#2f3b4f; }
+    .lesson-hero,.lesson,.prompt-lab,.practice-plan,.further-reading { margin:0 0 30px; padding:24px; border-radius:10px; }
+    .lesson-hero { background:#e9f7f4; border:1px solid #b6dfd7; border-left:5px solid #18a999; }
+    .lesson-label { color:#167d73; font-size:12px; font-weight:900; letter-spacing:.08em; }
+    .lesson { background:#fff; border:1px solid #d8e0eb; }
+    .lesson > p,.lesson-hero > p,.jimmy-take > p { max-width:800px; }
+    .section-block { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; align-items:start; }
+    .section-block > .section-kicker,.section-block > h2 { grid-column:1/-1; }
+    .section-block .story { margin:0; height:calc(100% - 48px); }
+    .lesson-hero { display:grid; grid-template-columns:minmax(0,1fr) 170px; gap:28px; align-items:center; }
+    .lesson-hero .lesson-art { grid-column:2; grid-row:1/5; width:160px; justify-self:end; }
+    .lesson-hero .lesson-art svg { display:block; width:100%; height:auto; }
+    .story-visual { width:54px; height:54px; margin:0 0 15px; border-radius:14px; display:grid; place-items:center; background:#e9f7f4; }
+    .story-visual svg { width:34px; height:34px; display:block; }
+    .example-box,.copy-prompt { margin:16px 0; padding:18px; background:#f6f1e7; border-left:4px solid #d39a35; border-radius:6px; }
+    .prompt-lab { background:#eef5fb; border:1px solid #cbdceb; }
+    .practice-plan { background:#17324d; color:#fff; }
+    .practice-plan h2,.practice-plan .section-kicker { color:#fff; }
+    .skill-tags { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px; }
+    .skill-tags span { padding:5px 9px; background:#e9f7f4; color:#12695f; border-radius:999px; font-size:11px; font-weight:900; }
+    .score-strip { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px; padding:12px; background:#f7f9fc; border:1px solid #dfe7f2; border-radius:8px; }
+    .score-strip span { display:inline-block; padding:5px 8px; background:#fff; border:1px solid #d8e0eb; border-radius:999px; color:#334155; font-size:12px; font-weight:800; }
+    .signal-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .signal { background:#fff; border:1px solid #d8e0eb; border-radius:8px; padding:16px; }
+    .signal strong { display:block; color:#13233a; margin-bottom:6px; }
+    .signal span { color:#40516a; font-size:14px; }
+    .section-block { margin:34px 0 10px; padding-top:6px; border-top:1px solid #dfe7f2; }
+    .section-kicker { margin:18px 0 6px; color:#2f6fed; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0; }
+    .story { margin:18px 0 24px; padding:24px; background:#fff; border:1px solid #d8e0eb; border-radius:8px; box-shadow:0 4px 16px rgba(15,23,42,.07); }
+    .story-meta { margin:0 0 12px; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0; }
+    .source,.category { border-radius:999px; padding:5px 9px; margin-right:8px; display:inline-block; }
+    .source { color:#101b2d; background:#eaf0f8; }
+    .category { color:#234e76; background:#e8f5f4; }
+    .story h3,.story h2 { margin:0 0 14px; color:#13233a; font-size:22px; line-height:1.28; }
+    .story p { margin:12px 0; font-size:15px; color:#27364c; }
+    .button { display:inline-block; margin-top:12px; padding:10px 15px; color:#fff!important; background:#167d73; border-radius:6px; text-decoration:none!important; font-weight:800; font-size:14px; }
+    a { color:#167d73; text-decoration:none; font-weight:700; }
+    .about { padding:28px 44px; border-top:1px solid #dfe7f2; background:#f8fafc; color:#334155; }
+    .about h2 { margin-bottom:8px; }
+    .footer { padding:22px 44px; background:#17324d; color:#cbd5e1; font-size:13px; text-align:center; }
+    @media only screen and (max-width:980px){ .section-block{grid-template-columns:repeat(2,minmax(0,1fr))} } @media only screen and (max-width:700px){ .section-block{grid-template-columns:1fr} .lesson-hero{grid-template-columns:1fr}.lesson-hero .lesson-art{grid-column:1;grid-row:auto;width:120px;justify-self:start}  .masthead,.nav,.content,.about,.footer{padding-left:22px;padding-right:22px}.masthead h1{font-size:29px}.signal-grid{grid-template-columns:1fr}.story,.takeaways,.watchlist,.jimmy-take,.weekly-pick,.signal-board,.weekly-deep-dive,.social-kit{padding:18px}.nav a{display:inline-block;margin-bottom:8px} }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <p class="eyebrow">Agentic AI Architecture · MCP Servers · Workflow Automation</p>
+      <h1>Jimmy's AI Field Guide</h1>
+      <p>One useful architecture pattern at a time—explained clearly, grounded in sources, and finished with something you can build or practice.</p>
+      <div class="topline">Wednesday, December 30, 2026</div>
+    </header>
+    <nav class="nav"><a href="#latest">Latest Issue</a><a href="archive/">Archive</a><a href="subscribe/">Subscribe</a><a href="https://jac0468.github.io/ai-newsletter/archive/20261230-130037Z.html">Permanent Link</a><a href="#about">About</a></nav>
+    <main class="content"><section class="lesson-hero" id="latest"><div class="lesson-art" role="img" aria-label="Open field guide with an AI spark">
+<svg viewBox="0 0 180 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect x="10" y="28" width="72" height="96" rx="9" fill="#ffffff" stroke="#167d73" stroke-width="4"/>
+  <rect x="98" y="28" width="72" height="96" rx="9" fill="#ffffff" stroke="#167d73" stroke-width="4"/>
+  <path d="M82 38c-18-10-38-11-58-4v74c21-6 40-4 58 7V38Zm16 0c18-10 38-11 58-4v74c-21-6-40-4-58 7V38Z" fill="#dff4ef"/>
+  <path d="M90 18l5 13 13 5-13 5-5 13-5-13-13-5 13-5 5-13Z" fill="#d39a35"/>
+  <circle cx="44" cy="66" r="8" fill="#18a999"/><path d="M31 88h27M31 99h38" stroke="#167d73" stroke-width="4" stroke-linecap="round"/>
+  <path d="M116 62h35M116 76h25M116 90h31" stroke="#167d73" stroke-width="4" stroke-linecap="round"/>
+</svg></div>
+  <p class="lesson-label">TODAY'S PRACTICAL LESSON</p>
+  <h2>Effective Tool Routing and Recovery in Agentic AI Systems</h2>
+  <p>By the end of this lesson, you'll understand how to enable AI agents to select the right tools, delegate tasks efficiently, and handle failures effectively during workflows.</p>
+</section>
+
+<section class="takeaways">
+  <h2>In 60 Seconds</h2>
+  <ul>
+    <li>AI agents should evaluate available tools based on specific task requirements and context.</li>
+    <li>Delegation should involve a clear definition of responsibilities and authority.</li>
+    <li>Implementing a recovery mechanism is crucial for maintaining workflow integrity after failures.</li>
+  </ul>
+</section>
+
+<section class="lesson">
+  <div class="section-kicker">LEARN</div>
+  <h2>Today's Lesson</h2>
+  <p>In an agentic AI architecture, selecting the right tools and effectively managing resources are fundamental. Agents assess tasks based on criteria like complexity, dependencies, and required capabilities. For instance, an agent might choose a natural language processing tool for text analysis over a generic data manipulation library.</p>
+  
+  <p>Once the tools are selected, delegation becomes necessary. Agents should clearly delineate what tasks are to be executed by which tools. This involves defining communication protocols and ensuring that all components understand their roles within the workflow.</p>
+  
+  <p>In the event of a failure, having a robust recovery plan allows the system to either retry the failed task or roll back to a previous state. This could involve logging errors, alerting human supervisors for manual intervention, and utilizing alternative tools that could complete the task successfully.</p>
+
+  <div class="example-box"><strong>Example:</strong> Imagine an AI agent managing a customer support workflow. If the agent encounters a failure when attempting to pull customer data from a database, it could automatically try an alternative API or prompt a human agent for assistance, while logging the error for review.</div>
+</section>
+
+<section class="section-block">
+  <div class="section-kicker">WHAT CHANGED</div>
+  <h2>Three Useful Signals</h2>
+  <article class="story"><div class="story-visual" role="img" aria-label="Agent architecture and planning"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10 11h28v21H22l-8 6v-6h-4V11Z" fill="none" stroke="#167d73" stroke-width="3" stroke-linejoin="round"/><path d="M17 18h14M17 24h10" stroke="#d39a35" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="story-meta"><span class="source">Amazon Web Services</span><span class="category">LEARN</span></div>
+    <h3>Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore</h3>
+    <p><strong>What happened:</strong> AWS introduced a method to create workflows with human oversight in AI systems. This lets agents collaborate with users where needed.</p>
+    <p><strong>Why it matters:</strong> Incorporating human judgment can help in scenarios where automated actions fail or need validation.</p>
+    <p><strong>Try it:</strong> Experiment with integrating a human approval step in your workflows using the tools you're familiar with.</p>
+    <a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxQSS1HVnY2bnpqa2RvLUVzVncydmx0ZHhhd3YtamNHbkxVUy14SVBSVHdXcTBtVGtUZXg0b3ZEUVRDU2ViREFlNDF6VGxKT1RiQk9fRXZUMTlyMkx5b3BSY2k5S0lBZ096aHZONk9sdTBvckdlNmNPYmNLT2NZdVJsb1JqSXdpSzI1RENhU1VBMTlzUVdnQlhQTENzSFUxYXEtYU0wZDdUZThnTXJ5LU9NV2h5cUNLOTNuSGFwdXQwWQ?oc=5" target="_blank" class="button">Read More</a>
+  </article>
+  <article class="story"><div class="story-visual" role="img" aria-label="MCP tools and orchestration"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="24" r="8" fill="none" stroke="#167d73" stroke-width="3"/><path d="M24 7v6M24 35v6M7 24h6M35 24h6M12 12l5 5M31 31l5 5M36 12l-5 5M17 31l-5 5" stroke="#d39a35" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="story-meta"><span class="source">Google for Developers Blog</span><span class="category">LEARN</span></div>
+    <h3>How to handle user, connector, and agent auth in Gemini Enterprise with a custom UI</h3>
+    <p><strong>What happened:</strong> New authentication handling allows better control over user and agent interactions in query systems.</p>
+    <p><strong>Why it matters:</strong> Ensuring reliable access helps agents route tasks securely and manage actions without interruptions.</p>
+    <p><strong>Try it:</strong> Review your authentication processes to see if they support your agents in achieving smoother workflows.</p>
+    <a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxPcEcxejAteS1JaDBWMWxwMXpXeU5ISU9lQllVbHNYSURkVTdGTjc5dUNKOFg2dHpzZC1MWm1lOGZ0VEVhamlreU5wY2dvc0xyb3JEWlhtYnctNEVEOUtsVU85dmVleFRsVTE4WnA0bEVqcFYxclRJUVRMRTU0NXdTNTdLaEhIbldvTEdWZ3BVaVVZVDJNaWZOdjRVSW9nTzJ3NnFqYmpySzlmeG1JZXNydnlONjBYTms?oc=5" target="_blank" class="button">Read More</a>
+  </article>
+  <article class="story"><div class="story-visual" role="img" aria-label="Guardrails and verification"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M24 6 39 12v10c0 10-6 17-15 21C15 39 9 32 9 22V12l15-6Z" fill="none" stroke="#167d73" stroke-width="3" stroke-linejoin="round"/><path d="m17 24 5 5 10-11" fill="none" stroke="#d39a35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="story-meta"><span class="source">NVIDIA Developer</span><span class="category">LEARN</span></div>
+    <h3>Use NVIDIA NeMo to Turn Agent Failures into Tests and Harness Fixes</h3>
+    <p><strong>What happened:</strong> NVIDIA introduced a method to convert agent errors into testing scenarios for better resilience.</p>
+    <p><strong>Why it matters:</strong> This approach helps create a feedback loop that can improve agent performance by addressing and learning from failures.</p>
+    <p><strong>Try it:</strong> Set up a testing routine that incorporates error analysis to enhance your agents' decision-making abilities.</p>
+    <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxOY1NZSXZEV09TamxpT21WZnZjRWY0VjFkN0t2Vk9FZ3NoWVZGUmIxTnV1XzM3OTREd1Jwd29nWXF3UlNjN3l6aEx3V2N1WFR3d1ByNkltTmZNMmVsTEprd2JQVkI0bmVJc1lsTGY3UURjbUQ5N2VDeFV3eHk1d3IyQjBTR1hVMTVLRmdua042NkhqRDJLbVBrZlNPckY4SEF6YkpGeA?oc=5" target="_blank" class="button">Read More</a>
+  </article>
+</section>
+
+<section class="prompt-lab">
+  <div class="section-kicker">TRY</div>
+  <h2>Prompt Lab</h2>
+  <p><strong>Basic prompt:</strong> "Choose a tool for the task."</p>
+  <div class="copy-prompt"><strong>Better prompt:</strong> "Given the task of analyzing customer feedback, select the most appropriate analysis tool based on accuracy and speed requirements, and explain your choice." </div>
+  <p><strong>Why it works:</strong> This prompt provides context, specifies the task, and sets criteria for the decision, encouraging a more thoughtful response from the AI.</p>
+</section>
+
+<section class="practice-plan">
+  <div class="section-kicker">PRACTICE</div>
+  <h2>Your 10-Minute Exercise</h2>
+  <ol>
+    <li>Draft a workflow outline for an agentic system, including trigger and steps.</li>
+    <li>Identify at least three tools that align with the tasks in your workflow.</li>
+    <li>Develop a recovery strategy for one of the tasks in case of failure.</li>
+  </ol>
+</section>
+
+<section class="jimmy-take">
+  <h2>Jimmy's Take</h2>
+  <p>Today’s lesson covers essential aspects of tool choice and recovery in agentic AI systems. It’s not just about what tools you use but how you connect them and ensure they work together smoothly. Don't overlook failure recovery—it's where your system can shine or fall flat. By planning for failures, your workflow can become resilient and adaptable, leading to better performance in real-world scenarios.</p>
+</section>
+
+<section class="further-reading">
+  <h2>Keep Learning</h2>
+  <ul>
+    <li><a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxQSS1HVnY2bnpqa2RvLUVzVncydmx0ZHhhd3YtamNHbkxVUy14SVBSVHdXcTBtVGtUZXg0b3ZEUVRDU2ViREFlNDF6VGxKT1RiQk9fRXZUMTlyMkx5b3BSY2k5S0lBZ096aHZONk9sdTBvckdlNmNPYmNLT2NZdVJsb1JqSXdpSzI1RENhU1VBMTlzUVdnQlhQTENzSFUxYXEtYU0wZDdUZThnTXJ5LU9NV2h5cUNLOTNuSGFwdXQwWQ?oc=5">Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore</a></li>
+    <li><a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxPcEcxejAteS1JaDBWMWxwMXpXeU5ISU9lQllVbHNYSURkVTdGTjc5dUNKOFg2dHpzZC1MWm1lOGZ0VEVhamlreU5wY2dvc0xyb3JEWlhtYnctNEVEOUtsVU85dmVleFRsVTE4WnA0bEVqcFYxclRJUVRMRTU0NXdTNTdLaEhIbldvTEdWZ3BVaVVZVDJNaWZOdjRVSW9nTzJ3NnFqYmpySzlmeG1JZXNydnlONjBYTms?oc=5">How to handle user, connector, and agent auth in Gemini Enterprise with a custom UI</a></li>
+    <li><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxOY1NZSXZEV09TamxpT21WZnZjRWY0VjFkN0t2Vk9FZ3NoWVZGUmIxTnV1XzM3OTREd1Jwd29nWXF3UlNjN3l6aEx3V2N1WFR3d1ByNkltTmZNMmVsTEprd2JQVkI0bmVJc1lsTGY3UURjbUQ5N2VDeFV3eHk1d3IyQjBTR1hVMTVLRmdua042NkhqRDJLbVBrZlNPckY4SEF6YkpGeA?oc=5">Use NVIDIA NeMo to Turn Agent Failures into Tests and Harness Fixes</a></li>
+  </ul>
+</section></main>
+    <section class="about" id="about">
+      <h2>About This Report</h2>
+      <p>Jimmy's AI Field Guide helps builders design agentic AI systems, MCP servers, and reliable workflow automations through focused architecture lessons, trustworthy sources, and practical exercises.</p>
+    </section>
+    <footer class="footer">Generated automatically by Jimmy's AI Learning Agent</footer>
+  </div>
+</body>
+</html>
