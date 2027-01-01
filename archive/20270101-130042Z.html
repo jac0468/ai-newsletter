@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jimmy's AI Field Guide</title>
+  <style>
+    body { margin:0; padding:0; background:#f3f0e8; color:#172033; font-family:Arial,Helvetica,sans-serif; line-height:1.58; }
+    .page { max-width:1120px; margin:0 auto; background:#fff; box-shadow:0 10px 34px rgba(15,23,42,.14); }
+    .masthead { background:#17324d; color:#fff; padding:34px 44px 28px; border-bottom:5px solid #18a999; }
+    .eyebrow { margin:0 0 8px; color:#9fb7d8; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0; }
+    .masthead h1 { margin:0; font-size:36px; line-height:1.12; font-weight:800; }
+    .masthead p { margin:12px 0 0; color:#dbe6f7; font-size:15px; max-width:720px; }
+    .topline { margin-top:18px; color:#dbe6f7; font-size:13px; font-weight:700; }
+    .nav { padding:14px 44px; border-bottom:1px solid #dfe7f2; background:#f8fafc; font-size:13px; font-weight:800; }
+    .nav a { margin-right:18px; color:#234e76; text-decoration:none; }
+    .content { padding:42px 56px 52px; }
+    .brief-intro { margin:0 0 24px; padding:18px 20px; background:#f7f9fc; border-left:4px solid #2f6fed; border-radius:6px; }
+    h2 { margin:0 0 16px; color:#101b2d; font-size:22px; line-height:1.25; }
+    .takeaways,.watchlist,.signal-board,.weekly-deep-dive,.social-kit { margin:0 0 30px; padding:22px 24px; background:#f5f8fc; border:1px solid #dfe7f2; border-radius:8px; }
+    .jimmy-take { margin:0 0 30px; padding:22px 24px; background:#fff8e8; border:1px solid #f1d79a; border-left:5px solid #c98a12; border-radius:8px; }
+    .jimmy-take p { margin:0; color:#2f3b4f; font-size:15.5px; }
+    .weekly-pick { margin:0 0 30px; padding:24px; background:#eef7f6; border:1px solid #b7ded8; border-left:5px solid #0f766e; border-radius:8px; }
+    .pick-label { margin:0 0 8px; color:#0f766e; font-size:12px; font-weight:900; text-transform:uppercase; letter-spacing:0; }
+    .weekly-pick p { color:#2f3b4f; }
+    .lesson-hero,.lesson,.prompt-lab,.practice-plan,.further-reading { margin:0 0 30px; padding:24px; border-radius:10px; }
+    .lesson-hero { background:#e9f7f4; border:1px solid #b6dfd7; border-left:5px solid #18a999; }
+    .lesson-label { color:#167d73; font-size:12px; font-weight:900; letter-spacing:.08em; }
+    .lesson { background:#fff; border:1px solid #d8e0eb; }
+    .lesson > p,.lesson-hero > p,.jimmy-take > p { max-width:800px; }
+    .section-block { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; align-items:start; }
+    .section-block > .section-kicker,.section-block > h2 { grid-column:1/-1; }
+    .section-block .story { margin:0; height:calc(100% - 48px); }
+    .lesson-hero { display:grid; grid-template-columns:minmax(0,1fr) 170px; gap:28px; align-items:center; }
+    .lesson-hero .lesson-art { grid-column:2; grid-row:1/5; width:160px; justify-self:end; }
+    .lesson-hero .lesson-art svg { display:block; width:100%; height:auto; }
+    .story-visual { width:54px; height:54px; margin:0 0 15px; border-radius:14px; display:grid; place-items:center; background:#e9f7f4; }
+    .story-visual svg { width:34px; height:34px; display:block; }
+    .example-box,.copy-prompt { margin:16px 0; padding:18px; background:#f6f1e7; border-left:4px solid #d39a35; border-radius:6px; }
+    .prompt-lab { background:#eef5fb; border:1px solid #cbdceb; }
+    .practice-plan { background:#17324d; color:#fff; }
+    .practice-plan h2,.practice-plan .section-kicker { color:#fff; }
+    .skill-tags { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px; }
+    .skill-tags span { padding:5px 9px; background:#e9f7f4; color:#12695f; border-radius:999px; font-size:11px; font-weight:900; }
+    .score-strip { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px; padding:12px; background:#f7f9fc; border:1px solid #dfe7f2; border-radius:8px; }
+    .score-strip span { display:inline-block; padding:5px 8px; background:#fff; border:1px solid #d8e0eb; border-radius:999px; color:#334155; font-size:12px; font-weight:800; }
+    .signal-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .signal { background:#fff; border:1px solid #d8e0eb; border-radius:8px; padding:16px; }
+    .signal strong { display:block; color:#13233a; margin-bottom:6px; }
+    .signal span { color:#40516a; font-size:14px; }
+    .section-block { margin:34px 0 10px; padding-top:6px; border-top:1px solid #dfe7f2; }
+    .section-kicker { margin:18px 0 6px; color:#2f6fed; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0; }
+    .story { margin:18px 0 24px; padding:24px; background:#fff; border:1px solid #d8e0eb; border-radius:8px; box-shadow:0 4px 16px rgba(15,23,42,.07); }
+    .story-meta { margin:0 0 12px; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0; }
+    .source,.category { border-radius:999px; padding:5px 9px; margin-right:8px; display:inline-block; }
+    .source { color:#101b2d; background:#eaf0f8; }
+    .category { color:#234e76; background:#e8f5f4; }
+    .story h3,.story h2 { margin:0 0 14px; color:#13233a; font-size:22px; line-height:1.28; }
+    .story p { margin:12px 0; font-size:15px; color:#27364c; }
+    .button { display:inline-block; margin-top:12px; padding:10px 15px; color:#fff!important; background:#167d73; border-radius:6px; text-decoration:none!important; font-weight:800; font-size:14px; }
+    a { color:#167d73; text-decoration:none; font-weight:700; }
+    .about { padding:28px 44px; border-top:1px solid #dfe7f2; background:#f8fafc; color:#334155; }
+    .about h2 { margin-bottom:8px; }
+    .footer { padding:22px 44px; background:#17324d; color:#cbd5e1; font-size:13px; text-align:center; }
+    @media only screen and (max-width:980px){ .section-block{grid-template-columns:repeat(2,minmax(0,1fr))} } @media only screen and (max-width:700px){ .section-block{grid-template-columns:1fr} .lesson-hero{grid-template-columns:1fr}.lesson-hero .lesson-art{grid-column:1;grid-row:auto;width:120px;justify-self:start}  .masthead,.nav,.content,.about,.footer{padding-left:22px;padding-right:22px}.masthead h1{font-size:29px}.signal-grid{grid-template-columns:1fr}.story,.takeaways,.watchlist,.jimmy-take,.weekly-pick,.signal-board,.weekly-deep-dive,.social-kit{padding:18px}.nav a{display:inline-block;margin-bottom:8px} }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <p class="eyebrow">Agentic AI Architecture · MCP Servers · Workflow Automation</p>
+      <h1>Jimmy's AI Field Guide</h1>
+      <p>One useful architecture pattern at a time—explained clearly, grounded in sources, and finished with something you can build or practice.</p>
+      <div class="topline">Friday, January 1, 2027</div>
+    </header>
+    <nav class="nav"><a href="#latest">Latest Issue</a><a href="archive/">Archive</a><a href="subscribe/">Subscribe</a><a href="https://jac0468.github.io/ai-newsletter/archive/20270101-130042Z.html">Permanent Link</a><a href="#about">About</a></nav>
+    <main class="content"><section class="lesson-hero" id="latest"><div class="lesson-art" role="img" aria-label="Open field guide with an AI spark">
+<svg viewBox="0 0 180 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect x="10" y="28" width="72" height="96" rx="9" fill="#ffffff" stroke="#167d73" stroke-width="4"/>
+  <rect x="98" y="28" width="72" height="96" rx="9" fill="#ffffff" stroke="#167d73" stroke-width="4"/>
+  <path d="M82 38c-18-10-38-11-58-4v74c21-6 40-4 58 7V38Zm16 0c18-10 38-11 58-4v74c-21-6-40-4-58 7V38Z" fill="#dff4ef"/>
+  <path d="M90 18l5 13 13 5-13 5-5 13-5-13-13-5 13-5 5-13Z" fill="#d39a35"/>
+  <circle cx="44" cy="66" r="8" fill="#18a999"/><path d="M31 88h27M31 99h38" stroke="#167d73" stroke-width="4" stroke-linecap="round"/>
+  <path d="M116 62h35M116 76h25M116 90h31" stroke="#167d73" stroke-width="4" stroke-linecap="round"/>
+</svg></div>
+  <p class="lesson-label">TODAY'S PRACTICAL LESSON</p>
+  <h2>Building a Reliable Evaluation Framework for Agentic AI</h2>
+  <p>Learn how to design an evaluation framework that measures and improves the reliability of your agentic AI systems.</p>
+</section>
+
+<section class="takeaways">
+  <h2>In 60 Seconds</h2>
+  <ul>
+    <li>Understand the importance of establishing evaluation metrics for AI performance.</li>
+    <li>Learn how to integrate observability tools to trace actions and outcomes in real-time.</li>
+    <li>Explore methods for human validation and continuous improvement of AI systems.</li>
+  </ul>
+</section>
+
+<section class="lesson">
+  <div class="section-kicker">LEARN</div>
+  <h2>Today's Lesson</h2>
+  <p>Creating a reliable evaluation framework for agentic AI involves defining clear metrics and objectives. Start by identifying key performance indicators (KPIs) that will reflect the success of the AI's tasks. These metrics can range from accuracy and speed to user satisfaction.</p>
+  <p>Next, incorporate observability tools to monitor system behavior in real-time. Observability allows you to trace actions taken by the AI and measure their outcomes, enabling quick responses to any failures or unexpected behaviors.</p>
+  <p>Furthermore, human validation is essential. Design workflows where human approval is integrated into critical decision points. This will not only enhance trust in the AI but will also provide additional data for ongoing improvements.</p>
+  <div class="example-box"><strong>Example:</strong> If you're building an AI that recommends products, set metrics like recommendation accuracy and user engagement, use logging tools to monitor outputs, and involve human reviewers to assess recommendations before final delivery.</div>
+</section>
+
+<section class="section-block">
+  <div class="section-kicker">WHAT CHANGED</div>
+  <h2>Three Useful Signals</h2>
+  <article class="story"><div class="story-visual" role="img" aria-label="Agent architecture and planning"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10 11h28v21H22l-8 6v-6h-4V11Z" fill="none" stroke="#167d73" stroke-width="3" stroke-linejoin="round"/><path d="M17 18h14M17 24h10" stroke="#d39a35" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="story-meta"><span class="source">Amazon Web Services</span><span class="category">LEARN</span></div>
+    <h3>Building trust in AI agents: A production-ready evaluation framework with Amazon Bedrock AgentCore</h3>
+    <p><strong>What happened:</strong> AWS introduced a framework focused on the evaluation of AI agents in production settings. This aims to enhance trust through a structured approach.</p>
+    <p><strong>Why it matters:</strong> Using a structured evaluation can improve your AI's reliability and effectiveness.</p>
+    <p><strong>Try it:</strong> Review your current AI systems and see how you can implement structured evaluation frameworks.</p>
+    <a href="https://news.google.com/rss/articles/CBMi3AFBVV95cUxPYlRvMDFmOXZBTEFiY2lrbFNVWnUzSnZwc2FrTF9hVExFLXc1R2lNVHdXUmpjbGRsQldybDdoT3poS3BmRWlUcVc0T1YybmthLU9pQ3NYSk5WdVM3S0pGRV90Um1ERzlJcmtVaDRNMlRQaGI2em05aUdLVFl1ZHUtM2szNlNYdHpWNHA0X3hvSDBWTTFmVENPLUVzQUNiUS1RelZNYjZOQWd5MklLTVNQdzlpWEZ1WDktcENwZzZMYlRZSWxUNnViZE0zcEdLM0JLNzRWMWQ2b010eUFO?oc=5" target="_blank" class="button">Read More</a>
+  </article>
+  <article class="story"><div class="story-visual" role="img" aria-label="MCP tools and orchestration"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="24" r="8" fill="none" stroke="#167d73" stroke-width="3"/><path d="M24 7v6M24 35v6M7 24h6M35 24h6M12 12l5 5M31 31l5 5M36 12l-5 5M17 31l-5 5" stroke="#d39a35" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="story-meta"><span class="source">Amazon Web Services</span><span class="category">VERIFY</span></div>
+    <h3>An AI Observability Framework for Your Agentic Applications</h3>
+    <p><strong>What happened:</strong> AWS unveiled an observability framework designed for monitoring agentic applications. This emphasizes tracking actions for better management.</p>
+    <p><strong>Why it matters:</strong> Effective observability aids in quickly identifying issues in AI performance.</p>
+    <p><strong>Try it:</strong> Implement observability tools to track user interactions with your AI application.</p>
+    <a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxOeEZLeW1SOERCMkRhbDU0NWJvODVwalZCWTFHZnprVl8wZG92VGdNRGdzOHl1eFZiQVNGMFVQUDJFU0NrTXJZZkp0a3p0YllKUDdfdldxWnlubXpVVXhQSk1SNFh5QTNZVmVMWkFjZDg2ZUI2SWtrWmFaNGMzMThLTFhubEZWc1FJT0VCQ2hfc004dkI2Y1lz?oc=5" target="_blank" class="button">Read More</a>
+  </article>
+  <article class="story"><div class="story-visual" role="img" aria-label="Guardrails and verification"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M24 6 39 12v10c0 10-6 17-15 21C15 39 9 32 9 22V12l15-6Z" fill="none" stroke="#167d73" stroke-width="3" stroke-linejoin="round"/><path d="m17 24 5 5 10-11" fill="none" stroke="#d39a35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="story-meta"><span class="source">MIT Technology Review</span><span class="category">WATCH</span></div>
+    <h3>We urgently need to monitor AI agents’ actions in real time</h3>
+    <p><strong>What happened:</strong> A call for real-time monitoring of AI actions was issued, underlining the importance of transparency in agent behavior.</p>
+    <p><strong>Why it matters:</strong> Real-time monitoring can significantly enhance AI reliability and user trust.</p>
+    <p><strong>Try it:</strong> Explore real-time logging solutions and integrate them into your systems.</p>
+    <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxPY1ItSDhOMXF1UWsxLWpTVmpYTDJSa01hSlVIcVlDMUVuR1VqbV9CYXIzN3BQQlNqRDNTN2wyVTlMT2NxQ1I1LWJvR0NBVTJTT2dvbnA1cHBNVTFYblFmenJzZnRjTzd1R1NHaUh3bDh2Ri1kNXpjdzdVT01uQnZwclFNTWk1amxLLWtDdkt6VmlBQdIBlwFBVV95cUxQYTNZVFBuNGRWbm9xbmlHbHdQMWFjR2J6a2JpVGVXeGFkcU5MQTFoaWVYNXI4Y2M1QkNvMDRSZU9wQ0M2dnJ6OGJCZnpuQUh1cFpLekpIZFJUVzJOSTY3S2JfZnBocXQ1ZGRKdlduaHhHdGl0MVBOeUkzTmx2eHhnZ1hKQ0hHaUE3czB1bGFfZVRPNDdTQVlR?oc=5" target="_blank" class="button">Read More</a>
+  </article>
+</section>
+
+<section class="prompt-lab">
+  <div class="section-kicker">TRY</div>
+  <h2>Prompt Lab</h2>
+  <p><strong>Basic prompt:</strong> "Evaluate my AI system."</p>
+  <div class="copy-prompt"><strong>Better prompt:</strong> "Evaluate the performance of my AI recommendation system using accuracy and user engagement metrics. Identify areas for improvement and suggest actions to enhance outcomes."</div>
+  <p><strong>Why it works:</strong> This more detailed prompt provides context, guides the AI on what metrics to focus on, and sets expectations for actionable advice.</p>
+</section>
+
+<section class="practice-plan">
+  <div class="section-kicker">PRACTICE</div>
+  <h2>Your 10-Minute Exercise</h2>
+  <ol>
+    <li>Define at least three KPIs for your AI application.</li>
+    <li>Choose an observability tool and set it up to monitor one aspect of your AI process.</li>
+    <li>Draft a workflow that includes a human validation checkpoint for critical decisions.</li>
+  </ol>
+</section>
+
+<section class="jimmy-take">
+  <h2>Jimmy's Take</h2>
+  <p>Setting up a reliable evaluation framework is like building the north star for your AI systems. Start by knowing what you want to measure. Will it be accuracy, speed, user satisfaction, or maybe all three? Integrate tools that allow you to see what’s happening in real-time, and don’t forget to involve humans in your workflows. With these steps, you’ll build a system that not only performs well but also earns trust.</p>
+</section>
+
+<section class="further-reading">
+  <h2>Keep Learning</h2>
+  <ul>
+    <li><a href="https://news.google.com/rss/articles/CBMi3AFBVV95cUxPYlRvMDFmOXZBTEFiY2lrbFNVWnUzSnZwc2FrTF9hVExFLXc1R2lNVHdXUmpjbGRsQldybDdoT3poS3BmRWlUcVc0T1YybmthLU9pQ3NYSk5WdVM3S0pGRV90Um1ERzlJcmtVaDRNMlRQaGI2em05aUdLVFl1ZHUtM2szNlNYdHpWNHA0X3hvSDBWTTFmVENPLUVzQUNiUS1RelZNYjZOQWd5MklLTVNQdzlpWEZ1WDktcENwZzZMYlRZSWxUNnViZE0zcEdLM0JLNzRWMWQ2b010eUFO?oc=5">Building trust in AI agents: A production-ready evaluation framework with Amazon Bedrock AgentCore</a></li>
+    <li><a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxOeEZLeW1SOERCMkRhbDU0NWJvODVwalZCWTFHZnprVl8wZG92VGdNRGdzOHl1eFZiQVNGMFVQUDJFU0NrTXJZZkp0a3p0YllKUDdfdldxWnlubXpVVXhQSk1SNFh5QTNZVmVMWkFjZDg2ZUI2SWtrWmFaNGMzMThLTFhubEZWc1FJT0VCQ2hfc004dkI2Y1lz?oc=5">An AI Observability Framework for Your Agentic Applications</a></li>
+    <li><a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxPY1ItSDhOMXF1UWsxLWpTVmpYTDJSa01hSlVIcVlDMUVuR1VqbV9CYXIzN3BQQlNqRDNTN2wyVTlMT2NxQ1I1LWJvR0NBVTJTT2dvbnA1cHBNVTFYblFmenJzZnRjTzd1R1NHaUh3bDh2Ri1kNXpjdzdVT01uQnZwclFNTWk1amxLLWtDdkt6VmlBQdIBlwFBVV95cUxQYTNZVFBuNGRWbm9xbmlHbHdQMWFjR2J6a2JpVGVXeGFkcU5MQTFoaWVYNXI4Y2M1QkNvMDRSZU9wQ0M2dnJ6OGJCZnpuQUh1cFpLekpIZFJUVzJOSTY3S2JfZnBocXQ1ZGRKdlduaHhHdGl0MVBOeUkzTmx2eHhnZ1hKQ0hHaUE3czB1bGFfZVRPNDdTQVlR?oc=5">We urgently need to monitor AI agents’ actions in real time</a></li>
+  </ul>
+</section></main>
+    <section class="about" id="about">
+      <h2>About This Report</h2>
+      <p>Jimmy's AI Field Guide helps builders design agentic AI systems, MCP servers, and reliable workflow automations through focused architecture lessons, trustworthy sources, and practical exercises.</p>
+    </section>
+    <footer class="footer">Generated automatically by Jimmy's AI Learning Agent</footer>
+  </div>
+</body>
+</html>
